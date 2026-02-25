@@ -1,20 +1,73 @@
-import React, { useState } from "react";
+import React, { useReducer, useState } from "react";
 import BookingForm from "./components/BookingForm";
-import AvailableBookings from "./components/AvailableBookings";
+
+// Initialize times
+export const initializeTimes = () => {
+  return ["17:00", "18:00", "19:00", "20:00", "21:00"];
+};
+
+// Reducer
+export const updateTimes = (state, action) => {
+  switch (action.type) {
+    case "UPDATE_TIMES":
+      return state;
+    default:
+      return state;
+  }
+};
 
 function App() {
-  const [bookings, setBookings] = useState([]);
+  const [availableTimes, dispatch] = useReducer(
+    updateTimes,
+    [],
+    initializeTimes,
+  );
+
+  const [bookingData, setBookingData] = useState(null);
 
   return (
-    <div>
-      <h1>Little Lemon Booking Page</h1>
+    <>
+      <header>
+        <h1>Reserve a Table</h1>
+        <p>Fill in the details to reserve a table</p>
+      </header>
 
-      {/* 1 & 2. Booking form */}
-      <BookingForm bookings={bookings} setBookings={setBookings} />
+      <main>
+        <section>
+          {!bookingData ? (
+            <BookingForm
+              availableTimes={availableTimes}
+              dispatch={dispatch}
+              setBookingData={setBookingData}
+            />
+          ) : (
+            <section className="confirmation-card">
+              <h2>Booking Confirmed 🎉</h2>
+              <p>
+                <strong>Date:</strong> {bookingData.date}
+              </p>
+              <p>
+                <strong>Time:</strong> {bookingData.time}
+              </p>
+              <p>
+                <strong>Guests:</strong> {bookingData.guests}
+              </p>
+              <p>
+                <strong>Occasion:</strong> {bookingData.occasion}
+              </p>
 
-      {/* 2. Component for viewing available bookings */}
-      <AvailableBookings bookings={bookings} />
-    </div>
+              <button onClick={() => setBookingData(null)}>
+                Book Another Table
+              </button>
+            </section>
+          )}
+        </section>
+      </main>
+
+      <footer>
+        <p>© 2026 Little Lemon</p>
+      </footer>
+    </>
   );
 }
 

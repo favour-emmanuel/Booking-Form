@@ -1,17 +1,85 @@
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-html {
-  background-color: #18181b;
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+main {
+  display: flex;
+  justify-content: center;
+}
+
+header {
+  text-align: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  gap: 1rem;
+  background-color: #fafdff;
+  border-radius: 10px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+form label {
+  font-weight: 600;
+}
+
+form,
+input,
+select {
+  border: 1px solid #d2d2d2;
+  padding: 10px;
+  border-radius: 10px;
+  outline: none;
+}
+
+.error {
+  color: red;
+  font-size: 0.9rem;
+}
+
+button {
+  background-color: #f4ce14;
+  border: none;
+  width: 15rem;
+  padding: 10px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-top: 30px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  cursor: pointer;
+}
+
+footer p {
+  text-align: center;
+}
+
+.confirmation-card {
+  background-color: whitesmoke;
+  border-radius: 10px;
+  padding: 8px 10px;
+  border: 1px solid #53c4bc;
+}
+
+.confirmation-card h2 {
+  margin-top: -3px;
+}
+
+@media (min-width: 768px) {
+  main {
+    padding: 4rem;
+  }
 }
